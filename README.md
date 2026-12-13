@@ -29,10 +29,11 @@ python generate.py --out data --demo docs/cases.js
 node --test tests/engine.test.cjs
 python tests/audit.py
 python tests/audit.py 120000
+python tests/audit_scale.py data
 python -m http.server 8000 --directory docs
 ```
 
-Default seed **1277** creates **120,000 disputes** and **279,500 timestamped evidence receipts**. `data/disputes.csv` has one row per case; `data/evidence.csv` has one row per logged evidence type and relates by case ID. The static app ships a 4,800-case slice with 11,214 receipts flattened into arrival-day fields, for a sub-250 KB dataset. The Python generator and SQLite audit use standard-library dependencies only. Each of five parity scenarios compares outcomes, all cells of the evidence matrix, the time budget and the actual allocation sequence against the browser engine. The optional browser test requires Playwright and Chromium: `python tests/browser.py`.
+Default seed **1277** creates **1,850,000 disputes** and **4,313,567 timestamped evidence receipts** (**6,163,567 meaningful linked records**). This is the full reproducible corpus, not the browser sample. The repository excludes the generated raw CSVs; the commands above recreate both complete relations locally. `data/disputes.csv` has one row per case; `data/evidence.csv` has one row per logged evidence type and relates by case ID. The static app ships a 4,800-case slice with 11,214 receipts flattened into arrival-day fields, for a sub-250 KB dataset. The Python generator and SQLite audit use standard-library dependencies only. Each of five parity scenarios compares outcomes, all cells of the evidence matrix, the time budget and the actual allocation sequence against the browser engine. The separate full-scale audit streams the exported CSVs and independently reloads them into SQLite; it checks primary keys, case-to-evidence linkage, chronological consistency, allowed evidence kinds, and baseline scope/status parity. In the full corpus, the identical day-74 scope yields **470,696** cases: **27,497** evidence-ready, **217,234** gaps, and **225,965** expired. Counts match exactly in both independent audit paths. The optional browser test requires Playwright and Chromium: `python tests/browser.py`.
 
 | Skill | Working evidence |
 | :-- | :-- |

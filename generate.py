@@ -10,7 +10,7 @@ CHANNELS = ["Store", "Web", "App"]
 TYPES = ["Transaction", "Delivery proof", "Customer contact", "Second charge", "Cancellation record", "Terms"]
 START = 1
 
-def generate(n=120_000, seed=1277):
+def generate(n=1_850_000, seed=1277):
     rng = random.Random(seed)
     for i in range(n):
         reason = rng.randrange(4)
@@ -37,7 +37,7 @@ def write_csv(rows, out):
 
 if __name__ == '__main__':
     cli=argparse.ArgumentParser()
-    cli.add_argument('--rows',type=int,default=120_000)
+    cli.add_argument('--rows',type=int,default=1_850_000)
     cli.add_argument('--seed',type=int,default=1277)
     cli.add_argument('--out',type=Path,default=Path('data'))
     cli.add_argument('--demo',type=Path)
