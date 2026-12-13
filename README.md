@@ -19,6 +19,7 @@ Try day 64, 14 intake days, Cancellation, Web, 3 deadline days, a USD 500 minimu
 
 - **Scope:** snapshot day, intake lookback, reason, channel, upper deadline horizon (includes expired cases), minimum disputed amount.
 - **Planning:** available analyst minutes and either earliest deadline or highest disputed value first. The heuristic allocates all eligible cases that fit the remaining minutes in order, skipping oversized cases; it is not an optimizer.
+- **Workday strip:** a proportional block for each scheduled case, hatched unused time, and a keyboard-accessible exact interval list. Relative minutes run from the start of the block; colors identify reasons, not priority. It redraws once with a short animation after a material change and stays still with reduced motion.
 - **Evidence contact sheet:** per reason and evidence type, show missing / required. No inference of authenticity, validity, actual representment deadlines, or recoveries.
 - **Decision register:** scheduled/ready/gap/expired, exact cents, IDs, deadlines, and inputs. The CSV exports every scoped row while the page previews up to 12. Values use a fictional USD-only book; there is no FX, PII, external feed, or claimed employer result.
 
@@ -42,4 +43,4 @@ Default seed **1277** creates **1,850,000 disputes** and **4,313,567 timestamped
 | Python synthetic-data modeling | [Seeded case and evidence generator](generate.py) |
 | Dashboard UX and UAT | [Evidence sheet and eight controls](index.html), [live comparison and export](app.js), [real browser scenarios](browser.py) |
 
-**Visual fingerprint:** warm paper `#f8f1e8`, vermilion `#ac3728`, dark oxblood `#381c1a`; oversized serif masthead, stamped dossier mark, full-width ruled contact sheet, and labeled status bands. The design uses native form controls and preserves numeric labels on the evidence bars. Browser QA checked 1,440, 390, and 320 px, including keyboard filtering, a combined scenario, CSV consistency, empty results, and reset.
+**Visual fingerprint:** warm paper `#f8f1e8`, vermilion `#ac3728`, dark oxblood `#381c1a`; oversized serif masthead, stamped dossier mark, full-width ruled contact sheet, proportional workday strip, and labeled status bands. The design uses native form controls and preserves numeric labels on the evidence bars. Browser QA checked 1,440, 390, and 320 px, including keyboard filtering, a combined scenario, CSV consistency, empty results, and reset.

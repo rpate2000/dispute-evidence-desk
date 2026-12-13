@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f8f1e8"><title>Dispute Evidence Desk</title><link rel="stylesheet" href="style.css"><script defer src="cases.js"></script><script defer src="engine.js"></script><script defer src="app.js"></script></head><body>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f8f1e8"><title>Dispute Evidence Desk</title><link rel="stylesheet" href="style.css?v=dec14-visual"><script defer src="cases.js"></script><script defer src="engine.js"></script><script defer src="app.js?v=dec14-visual"></script></head><body>
 <a class="skip" href="#main">Skip to the desk</a>
 <header class="mast"><a href="#main">RP <span> / </span> PAYMENT OPERATIONS STUDIES</a><span>CASEBOOK 01 <i></i> SYNTHETIC ONLY</span></header>
 <main id="main">
@@ -15,6 +15,16 @@
 <label>Review priority <select id="sort"><option value="risk">Earliest deadline first</option><option value="value">Highest value first</option></select></label>
 </form><p class="small">The deadline horizon sets an upper bound; already-expired cases remain in the scoped register for audit.</p></section>
 <section class="brief" aria-labelledby="brief-title"><div><p class="tag">THE REVIEW PLAN</p><h2 id="brief-title">What changed?</h2><p id="change" role="status" aria-live="polite" aria-atomic="true"></p></div><div class="readout"><div><strong id="count-set">0</strong><span>Scheduled cases</span></div><div><strong id="value-set">USD 0</strong><span>Disputed value scheduled</span></div><div><strong id="time-set">0 / 0</strong><span>Analyst minutes</span></div></div></section>
+<figure class="shift" aria-labelledby="shift-title">
+  <figcaption><div><div class="tag">WORKDAY STRIP</div><h2 id="shift-title">How the minutes are allocated</h2></div><p id="shift-summary"></p></figcaption>
+  <div id="shift-strip" role="img" aria-describedby="shift-summary" aria-label="Workday allocation" class="shift-strip"></div>
+  <div class="shift-ticks" id="shift-ticks" aria-hidden="true"></div>
+  <ul class="shift-legend" id="shift-legend" aria-label="Review minutes by category"></ul>
+  <details class="shift-detail"><summary>Inspect scheduled intervals</summary>
+    <p class="small">Times are minutes from the start of this planned review block, not appointment times.</p>
+    <ol id="shift-intervals" aria-label="Workday interval breakdown"></ol>
+  </details>
+</figure>
 <section class="section" aria-labelledby="grid-title"><div class="tag">02 / EVIDENCE CONTACT SHEET</div><h2 id="grid-title">Which files are missing?</h2><p class="section-copy">Each cell is missing / required by the end of the snapshot day. A blank rule is marked “—”. This inventory includes expired cases; it isn’t the review queue.</p><div class="table-wrap" role="region" aria-label="Evidence matrix, scroll horizontally for all columns" tabindex="0"><table id="matrix"></table></div><div id="scope-meta" class="small"></div></section>
 <section class="section queue" aria-labelledby="queue-title"><div class="tag">03 / DECISION REGISTER</div><header><h2 id="queue-title">From evidence to action</h2><button type="button" id="download">Export scoped CSV</button></header><p class="section-copy">First 12 records: scheduled first, then the remaining records in priority order. The CSV contains every scoped case and its decision.</p><ol class="bands" id="bands"></ol><div class="table-wrap" role="region" aria-label="Decision register, scroll horizontally for all columns" tabindex="0"><table><thead><tr><th scope="col">Case</th><th scope="col">Reason</th><th scope="col">Evidence</th><th scope="col">Deadline</th><th scope="col">Value</th><th scope="col">Minutes</th><th scope="col">Decision</th></tr></thead><tbody id="cases"></tbody></table></div><p class="small">Planning heuristic: reserve time for each eligible case that fits. Skip cases that don’t fit and continue. This does not optimize yield or estimate recoveries. All rules, dates and cases are fabricated.</p></section>
 </main><footer>DISPUTE EVIDENCE DESK <span>Decision simulation · no real scheme rules or customer data</span></footer></body></html>
